@@ -12,7 +12,7 @@ test.describe('Registration Scope - Complete Scenarios', () => {
     await expect(page).toHaveURL('/cadastrarusuarios');
   });
 
-  test('TC-01 [Sad Path]: Should display mandatory field errors when submitting empty form', async () => {
+  test('TC-001 [Sad Path]: Should display mandatory field errors when submitting empty form', async () => {
     await registerPage.submitRegistrationForm('', '', '');
 
     await expect(registerPage.nameError).toBeVisible();
@@ -20,7 +20,7 @@ test.describe('Registration Scope - Complete Scenarios', () => {
     await expect(registerPage.passwordError).toBeVisible();
   });
 
-  test('TC-02 [Sad Path]: Should display error when submitting an invalid email format', async () => {
+  test('TC-002 [Sad Path]: Should display error when submitting an invalid email format', async () => {
     await registerPage.submitRegistrationForm('Test Invalid', 'invalid_email_address', 'pass123');
 
     const validationMessage = await registerPage.emailInput.evaluate((el) => el.validationMessage);
@@ -31,7 +31,7 @@ test.describe('Registration Scope - Complete Scenarios', () => {
     expect(isEmailValid).toBeFalsy();
   });
 
-  test('TC-03 [Happy Path]: Should successfully register a standard common user', async ({ page }) => {
+  test('TC-003 [Happy Path]: Should successfully register a standard common user', async ({ page }) => {
     const standardUser = UserFactory.createValidStandardUser();
 
     await registerPage.submitRegistrationForm(standardUser.name, standardUser.email, standardUser.password, false);
@@ -39,7 +39,7 @@ test.describe('Registration Scope - Complete Scenarios', () => {
     await expect(page).toHaveURL('/home');
   });
 
-  test('TC-04 [Happy Path]: Should successfully register an administrator user', async ({ page }) => {
+  test('TC-004 [Happy Path]: Should successfully register an administrator user', async ({ page }) => {
     const adminUser = UserFactory.createValidAdminUser();
 
     await registerPage.submitRegistrationForm(adminUser.name, adminUser.email, adminUser.password, true);
